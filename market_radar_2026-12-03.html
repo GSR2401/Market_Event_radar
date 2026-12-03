@@ -1,0 +1,3335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market Event Radar — December 03, 2026</title>
+<style>
+:root {
+  --blue:    #1f3864;
+  --blue-lt: #2e5395;
+  --green:   #1a6e3c;
+  --orange:  #b84c00;
+  --purple:  #5b2d8e;
+  --red:     #c0392b;
+  --bg:      #f4f6f9;
+  --card:    #ffffff;
+  --border:  #d8dde6;
+  --text:    #1a1a2e;
+  --muted:   #6b7280;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5;
+}
+a { color: var(--blue-lt); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Header ── */
+.header { background: var(--blue); color: #fff; padding: 20px 24px 16px; }
+.header h1 { font-size: 22px; font-weight: 700; letter-spacing: .5px; }
+.header .sub { opacity: .75; font-size: 13px; margin-top: 2px; }
+.header-meta { display: flex; gap: 24px; margin-top: 12px; flex-wrap: wrap; }
+.header-meta span {
+  background: rgba(255,255,255,.12); border-radius: 4px; padding: 3px 10px; font-size: 12px;
+}
+
+/* ── Sticky Filter Bar ── */
+.filter-bar {
+  position: sticky; top: 0; z-index: 200;
+  background: #fff; border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 10px rgba(0,0,0,.07);
+  padding: 10px 24px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.filter-label {
+  font-size: 10px; font-weight: 700; letter-spacing: .8px;
+  text-transform: uppercase; color: var(--muted); min-width: 38px;
+}
+.filter-sep { width: 1px; height: 22px; background: var(--border); margin: 0 4px; }
+
+.tb {
+  font-size: 11px; font-weight: 600; letter-spacing: .3px;
+  padding: 4px 12px; border-radius: 20px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--muted); cursor: pointer;
+  transition: all .15s; white-space: nowrap;
+}
+.tb:hover { border-color: var(--blue-lt); color: var(--blue); }
+.tb.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+.cb-wrap {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 600; cursor: pointer;
+  padding: 4px 10px; border-radius: 20px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--muted);
+  transition: all .15s; user-select: none;
+}
+.cb-wrap input[type=checkbox] { width: 13px; height: 13px; accent-color: var(--blue); cursor: pointer; }
+.cb-wrap.confirmed { color: #065f46; border-color: #6ee7b7; background: #f0fdf4; }
+.cb-wrap.estimated { color: #92400e; border-color: #fcd34d; background: #fffbeb; }
+
+.mcap-wrap { display: flex; align-items: center; gap: 6px; }
+.mcap-input {
+  width: 72px; padding: 4px 8px; font-size: 11px; font-weight: 600;
+  border: 1px solid var(--border); border-radius: 20px;
+  background: var(--bg); color: var(--text); outline: none;
+  transition: border-color .15s; text-align: center;
+}
+.mcap-input:focus { border-color: var(--blue-lt); }
+.mcap-input::placeholder { color: var(--muted); font-weight: 400; }
+.mcap-dash { font-size: 11px; color: var(--muted); }
+
+.search-wrap { position: relative; flex: 1; max-width: 220px; }
+.search-icon {
+  position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+  font-size: 12px; color: var(--muted); pointer-events: none;
+}
+.search-input {
+  width: 100%; padding: 5px 10px 5px 28px; font-size: 12px;
+  border: 1px solid var(--border); border-radius: 20px;
+  background: var(--bg); color: var(--text); outline: none;
+  transition: border-color .15s;
+}
+.search-input:focus { border-color: var(--blue-lt); }
+
+.filter-count { font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+/* Bin toggle button in filter bar */
+/* bin count badge in filter bar */
+#bin-count-badge {
+  margin-left: auto;
+  font-size: 11px; font-weight: 700;
+  padding: 3px 10px; border-radius: 20px;
+  border: 1px solid #fca5a5; background: #fff1f1; color: var(--red);
+  white-space: nowrap; display: none;
+}
+
+/* ── Layout ── */
+.container { max-width: 900px; margin: 0 auto; padding: 20px 16px 60px; }
+
+/* ── Section ── */
+.section { margin-bottom: 28px; }
+.section-title {
+  font-size: 13px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--blue);
+  border-bottom: 2px solid var(--blue);
+  padding-bottom: 6px; margin-bottom: 12px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.section-empty, .section-filter-empty {
+  color: var(--muted); font-style: italic; font-size: 13px; padding: 8px 0;
+}
+.section-filter-empty { display: none; }
+.section-error {
+  background: #fff3cd; border: 1px solid #ffc107;
+  border-radius: 6px; padding: 10px 14px; font-size: 13px;
+  color: #7c5f00; margin-bottom: 10px;
+}
+
+/* ── Event Card ── */
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-left: 4px solid var(--blue); border-radius: 6px;
+  padding: 14px 16px; margin-bottom: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.04);
+  position: relative;                          /* needed for dismiss btn */
+  transition: transform .28s ease, opacity .28s ease, box-shadow .15s;
+  will-change: transform, opacity;
+}
+.card:hover { box-shadow: 0 3px 10px rgba(0,0,0,.09); }
+.card.earnings { border-left-color: var(--blue); }
+.card.ipo      { border-left-color: var(--green); }
+.card.eightk   { border-left-color: var(--orange); }
+.card.news     { border-left-color: var(--purple); }
+.card.prev-reported { opacity: .6; }
+
+/* card fly-out/in driven by inline styles in JS */
+
+/* ── Dismiss (X) button ── */
+.dismiss-btn {
+  position: absolute; top: 10px; right: 10px;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: #fee2e2; color: #991b1b;
+  border: none; font-size: 12px; font-weight: 700;
+  cursor: pointer; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity .15s; z-index: 5;
+}
+.card:hover .dismiss-btn { opacity: 1; }
+/* Always slightly visible on touch screens */
+@media (hover: none) { .dismiss-btn { opacity: 0.25; } }
+
+/* ── Restore button (shown inside bin cards) ── */
+.restore-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-top: 8px; padding: 4px 10px;
+  font-size: 11px; font-weight: 600;
+  background: #dbeafe; color: #1e40af;
+  border: 1px solid #93c5fd; border-radius: 4px; cursor: pointer;
+  transition: background .15s;
+}
+.restore-btn:hover { background: #bfdbfe; }
+
+/* ── Bin Panel ── */
+#bin-panel { display: block; }
+.bin-section-title {
+  color: var(--red) !important; border-color: var(--red) !important;
+}
+#clear-bin-btn {
+  font-size: 10px; font-weight: 600; padding: 3px 10px;
+  border: 1px solid #fca5a5; border-radius: 12px;
+  background: #fff1f1; color: var(--red); cursor: pointer;
+  transition: background .15s;
+}
+#clear-bin-btn:hover { background: #fee2e2; }
+#bin-empty-msg { color: var(--muted); font-style: italic; font-size: 13px; padding: 8px 0; }
+
+/* ── Card body (unchanged) ── */
+.card-top {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.ticker-block { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ticker { font-size: 17px; font-weight: 700; color: var(--blue); }
+.company { font-size: 13px; color: var(--muted); }
+
+.badge {
+  display: inline-block; border-radius: 3px;
+  font-size: 10px; font-weight: 700; letter-spacing: .4px;
+  padding: 2px 7px; text-transform: uppercase;
+}
+.badge-large         { background: #dbeafe; color: #1e40af; }
+.badge-mid           { background: #dcfce7; color: #166534; }
+.badge-small         { background: #fef9c3; color: #7c5f00; }
+.badge-confirmed     { background: #d1fae5; color: #065f46; }
+.badge-estimated     { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.badge-strong        { background: #fee2e2; color: #991b1b; }
+.badge-moderate      { background: #ffedd5; color: #9a3412; }
+.badge-single-source { background: #f3e8ff; color: #581c87; }
+.badge-prev          { background: #e5e7eb; color: #374151; }
+
+.card-body { margin-top: 10px; }
+.card-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px 16px; margin-top: 8px;
+}
+.metric-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+.metric-value { font-size: 13px; font-weight: 600; color: var(--text); }
+.summary-text {
+  margin-top: 10px; font-size: 12px; color: var(--muted);
+  border-top: 1px solid var(--border); padding-top: 8px;
+}
+.sources-row { margin-top: 8px; display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+.source-badge {
+  font-size: 10px; background: var(--bg); border: 1px solid var(--border);
+  border-radius: 3px; padding: 1px 6px; color: var(--muted);
+}
+.event-meta { text-align: right; }
+.event-date { font-size: 13px; font-weight: 600; }
+.days-away  { font-size: 11px; color: var(--muted); }
+
+/* ── Footer ── */
+.footer {
+  background: #fff; border: 1px solid var(--border);
+  border-radius: 6px; padding: 16px 18px; margin-top: 28px;
+}
+.footer h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); margin-bottom: 10px; }
+.footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.footer-item { font-size: 12px; }
+.footer-item strong { display: block; color: var(--text); }
+.unavailable-list { font-size: 12px; color: var(--red); margin-top: 6px; }
+
+/* ── Responsive ── */
+@media(max-width:640px) {
+  .filter-bar { padding: 8px 14px; }
+  .search-wrap { max-width: 100%; }
+  .card-top { flex-direction: column; }
+  .event-meta { text-align: left; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .mcap-input { width: 60px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══════════════════════════════════════════════════════ -->
+<div class="header">
+  <h1>📡 Market Event Radar</h1>
+  <div class="sub">Weekly Catalyst Digest &nbsp;·&nbsp; US Equities (NYSE / NASDAQ)</div>
+  <div class="header-meta">
+    <span>Thursday, December 03, 2026</span>
+    <span>64 events found</span>
+    <span>Next 7 days</span>
+    <span>Free data only</span>
+  </div>
+</div>
+
+<!-- ══ STICKY FILTER BAR ════════════════════════════════════════════ -->
+<div class="filter-bar">
+  <div class="filter-row">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" id="search-input" type="text"
+             placeholder="Search ticker or company…" autocomplete="off">
+    </div>
+    <div class="filter-sep"></div>
+    <span class="filter-label">Type</span>
+    <button class="tb active" data-type="all">All</button>
+    <button class="tb" data-type="earnings">Earnings</button>
+    <button class="tb" data-type="ipo">IPO</button>
+    <button class="tb" data-type="8k">8-K</button>
+    <button class="tb" data-type="news">News</button>
+    <div class="filter-sep"></div>
+    <span class="filter-label">Cap</span>
+    <button class="tb active" data-cap="all">All</button>
+    <button class="tb" data-cap="large">Large</button>
+    <button class="tb" data-cap="mid">Mid</button>
+    <button class="tb" data-cap="small">Small</button>
+    <span class="filter-count" id="filter-count">64 results</span>
+    <span id="bin-count-badge">🗑 Bin: <span id="bin-count-num">0</span></span>
+  </div>
+  <div class="filter-row">
+    <span class="filter-label">MCap</span>
+    <div class="mcap-wrap">
+      <input class="mcap-input" id="mcap-min" type="number" min="0" step="0.5" placeholder="Min $B">
+      <span class="mcap-dash">—</span>
+      <input class="mcap-input" id="mcap-max" type="number" min="0" step="0.5" placeholder="Max $B">
+    </div>
+    <div class="filter-sep"></div>
+    <span class="filter-label">Date</span>
+    <label class="cb-wrap confirmed">
+      <input type="checkbox" id="cb-confirmed" checked> Confirmed
+    </label>
+    <label class="cb-wrap estimated">
+      <input type="checkbox" id="cb-estimated" checked> Estimated
+    </label>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ══ SECTION A: EARNINGS ══════════════════════════════════════════ -->
+<div class="section" data-section="earnings">
+  <div class="section-title">A — Earnings This Week</div>
+  
+  
+  <div class="section-filter-empty">No earnings match your current filters.</div>
+
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="large"
+       data-confirmation="confirmed"
+       data-ticker="DG"
+       data-company="dollar general corporation"
+       data-mcap="30.725"
+       data-card-id="DG-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">DG</span>
+        <span class="company">Dollar General Corporation</span>
+        <span class="badge badge-large">Large</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03 · BMO</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$30.7B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$1.41</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">34.0K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">7.5K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">1.09</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$2M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="large"
+       data-confirmation="confirmed"
+       data-ticker="DOCU"
+       data-company="docusign, inc."
+       data-mcap="15.092"
+       data-card-id="DOCU-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">DOCU</span>
+        <span class="company">DocuSign, Inc.</span>
+        <span class="badge badge-large">Large</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03 · AMC</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$15.1B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$0.53</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">49.5K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">6.6K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">2.28</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$2M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="large"
+       data-confirmation="confirmed"
+       data-ticker="GWRE"
+       data-company="guidewire software, inc."
+       data-mcap="12.268"
+       data-card-id="GWRE-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">GWRE</span>
+        <span class="company">Guidewire Software, Inc.</span>
+        <span class="badge badge-large">Large</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03 · AMC</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$12.3B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$0.36</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">12.7K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">2.3K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.44</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">990.1K</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="large"
+       data-confirmation="confirmed"
+       data-ticker="HRL"
+       data-company="hormel foods corporation"
+       data-mcap="12.708"
+       data-card-id="HRL-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">HRL</span>
+        <span class="company">Hormel Foods Corporation</span>
+        <span class="badge badge-large">Large</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03 · BMO</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$12.7B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$0.38</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">31.5K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">5.0K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">2.79</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$6M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="large"
+       data-confirmation="confirmed"
+       data-ticker="IOT"
+       data-company="samsara inc."
+       data-mcap="22.757"
+       data-card-id="IOT-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">IOT</span>
+        <span class="company">Samsara Inc.</span>
+        <span class="badge badge-large">Large</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03 · AMC</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$22.8B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$0.03</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">63.5K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">3.2K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.57</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$4M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="large"
+       data-confirmation="confirmed"
+       data-ticker="KR"
+       data-company="kroger company (the)"
+       data-mcap="41.241"
+       data-card-id="KR-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">KR</span>
+        <span class="company">Kroger Company (The)</span>
+        <span class="badge badge-large">Large</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03 · BMO</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$41.2B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$1.16</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">58.7K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">9.2K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.74</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$6M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="large"
+       data-confirmation="confirmed"
+       data-ticker="VEEV"
+       data-company="veeva systems inc."
+       data-mcap="44.023"
+       data-card-id="VEEV-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">VEEV</span>
+        <span class="company">Veeva Systems Inc.</span>
+        <span class="badge badge-large">Large</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03 · AMC</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$44.0B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$1.68</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">32.1K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">1.9K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.71</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$1M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="large"
+       data-confirmation="confirmed"
+       data-ticker="RY"
+       data-company="royal bank of canada"
+       data-mcap="262.114"
+       data-card-id="RY-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">RY</span>
+        <span class="company">Royal Bank Of Canada</span>
+        <span class="badge badge-large">Large</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03 · BMO</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$262.1B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$2.94</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">21.1K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">4.0K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.39</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$1M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="large"
+       data-confirmation="confirmed"
+       data-ticker="TD"
+       data-company="toronto dominion bank (the)"
+       data-mcap="190.9"
+       data-card-id="TD-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">TD</span>
+        <span class="company">Toronto Dominion Bank (The)</span>
+        <span class="badge badge-large">Large</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03 · BMO</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$190.9B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$1.76</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">52.0K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">3.2K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">1.53</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$1M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="large"
+       data-confirmation="confirmed"
+       data-ticker="CM"
+       data-company="canadian imperial bank of commerce"
+       data-mcap="94.462"
+       data-card-id="CM-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">CM</span>
+        <span class="company">Canadian Imperial Bank of Commerce</span>
+        <span class="badge badge-large">Large</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03 · BMO</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$94.5B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$1.73</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">20.3K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">2.4K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.23</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">683.7K</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="large"
+       data-confirmation="confirmed"
+       data-ticker="COO"
+       data-company="the cooper companies, inc. "
+       data-mcap="10.934"
+       data-card-id="COO-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">COO</span>
+        <span class="company">The Cooper Companies, Inc. </span>
+        <span class="badge badge-large">Large</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03 · AMC</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$10.9B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$1.07</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">16.8K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">1.2K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">1.75</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$3M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings "
+       data-type="earnings"
+       data-cap="mid"
+       data-confirmation="estimated"
+       data-ticker="M"
+       data-company="m"
+       data-mcap="6.3"
+       data-card-id="M-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">M</span>
+        <span class="company">M</span>
+        <span class="badge badge-mid">Mid</span>
+        
+        <span class="badge badge-estimated">Estimated date</span>
+        
+        
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$6.3B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$-0.17</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">70.4K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">12.4K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.44</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$7M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="mid"
+       data-confirmation="confirmed"
+       data-ticker="PATH"
+       data-company="uipath, inc."
+       data-mcap="6.593"
+       data-card-id="PATH-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">PATH</span>
+        <span class="company">UiPath, Inc.</span>
+        <span class="badge badge-mid">Mid</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03 · AMC</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$6.6B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$0.10</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">143.3K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">5.6K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.58</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$25M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="mid"
+       data-confirmation="confirmed"
+       data-ticker="S"
+       data-company="sentinelone, inc."
+       data-mcap="8.385"
+       data-card-id="S-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">S</span>
+        <span class="company">SentinelOne, Inc.</span>
+        <span class="badge badge-mid">Mid</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03 · AMC</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$8.4B</div></div>
+        
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">63.1K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">6.4K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.32</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$10M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="mid"
+       data-confirmation="confirmed"
+       data-ticker="TTAN"
+       data-company="servicetitan, inc."
+       data-mcap="7.408"
+       data-card-id="TTAN-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">TTAN</span>
+        <span class="company">ServiceTitan, Inc.</span>
+        <span class="badge badge-mid">Mid</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03 · AMC</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$7.4B</div></div>
+        
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">31.0K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">1.6K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.50</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$1M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="mid"
+       data-confirmation="confirmed"
+       data-ticker="VSXY"
+       data-company="victorias secret &amp; co."
+       data-mcap="7.302"
+       data-card-id="VSXY-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">VSXY</span>
+        <span class="company">Victorias Secret &amp; Co.</span>
+        <span class="badge badge-mid">Mid</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03 · BMO</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$7.3B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$0.05</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">34.3K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">3.6K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.49</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$2M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="mid"
+       data-confirmation="confirmed"
+       data-ticker="PVH"
+       data-company="pvh corp."
+       data-mcap="4.489"
+       data-card-id="PVH-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">PVH</span>
+        <span class="company">PVH Corp.</span>
+        <span class="badge badge-mid">Mid</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03 · BMO</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$4.5B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$2.60</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">17.9K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">1.2K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.85</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">792.2K</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="small"
+       data-confirmation="confirmed"
+       data-ticker="CAL"
+       data-company="caleres, inc."
+       data-mcap="0.419"
+       data-card-id="CAL-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">CAL</span>
+        <span class="company">Caleres, Inc.</span>
+        <span class="badge badge-small">Small</span>
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03 · BMO</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$419M</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$0.60</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">14.8K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">1.4K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">6.19</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">509.7K</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="micro"
+       data-confirmation="confirmed"
+       data-ticker="CHPT"
+       data-company="chargepoint holdings, inc."
+       data-mcap="0.235"
+       data-card-id="CHPT-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">CHPT</span>
+        <span class="company">ChargePoint Holdings, Inc.</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03 · AMC</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$235M</div></div>
+        
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">53.2K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">4.2K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.40</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">779.4K</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="small"
+       data-confirmation="confirmed"
+       data-ticker="CSIQ"
+       data-company="canadian solar inc."
+       data-mcap="0.37"
+       data-card-id="CSIQ-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">CSIQ</span>
+        <span class="company">Canadian Solar Inc.</span>
+        <span class="badge badge-small">Small</span>
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03 · BMO</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$370M</div></div>
+        
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">16.6K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">3.8K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.98</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$4M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="micro"
+       data-confirmation="confirmed"
+       data-ticker="HUCK"
+       data-company="huckleberry.ai, inc."
+       data-mcap="0.143"
+       data-card-id="HUCK-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">HUCK</span>
+        <span class="company">Huckleberry.ai, Inc.</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$143M</div></div>
+        
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">50.9K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">640</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.45</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$1M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="micro"
+       data-confirmation="confirmed"
+       data-ticker="LX"
+       data-company="lexinfintech holdings ltd."
+       data-mcap="0.083"
+       data-card-id="LX-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">LX</span>
+        <span class="company">LexinFintech Holdings Ltd.</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03 · AMC</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$83M</div></div>
+        
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">33.8K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">4.7K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">1.02</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">906.9K</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings "
+       data-type="earnings"
+       data-cap="small"
+       data-confirmation="estimated"
+       data-ticker="MEI"
+       data-company="mei"
+       data-mcap="0.364"
+       data-card-id="MEI-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">MEI</span>
+        <span class="company">MEI</span>
+        <span class="badge badge-small">Small</span>
+        <span class="badge badge-estimated">Estimated date</span>
+        
+        
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$364M</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$-0.14</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">18.0K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">1.7K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.54</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">588.2K</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="small"
+       data-confirmation="confirmed"
+       data-ticker="PD"
+       data-company="pagerduty, inc."
+       data-mcap="1.19"
+       data-card-id="PD-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">PD</span>
+        <span class="company">PagerDuty, Inc.</span>
+        <span class="badge badge-small">Small</span>
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03 · AMC</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$1.2B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$0.19</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">15.8K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">2.3K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">4.19</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$1M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="small"
+       data-confirmation="confirmed"
+       data-ticker="SWBI"
+       data-company="smith &amp; wesson brands, inc."
+       data-mcap="0.79"
+       data-card-id="SWBI-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">SWBI</span>
+        <span class="company">Smith &amp; Wesson Brands, Inc.</span>
+        <span class="badge badge-small">Small</span>
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03 · AMC</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$790M</div></div>
+        
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">23.7K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">5.9K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.39</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">754.1K</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="micro"
+       data-confirmation="confirmed"
+       data-ticker="BZAI"
+       data-company="blaize holdings, inc."
+       data-mcap="0.025"
+       data-card-id="BZAI-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">BZAI</span>
+        <span class="company">Blaize Holdings, Inc.</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03</div>
+        <div class="days-away">Today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$25M</div></div>
+        
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">66.2K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">1.7K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.06</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$2M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="micro"
+       data-confirmation="confirmed"
+       data-ticker="AREC"
+       data-company="american resources corporation"
+       data-mcap="0.146"
+       data-card-id="AREC-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">AREC</span>
+        <span class="company">American Resources Corporation</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Fri Dec 04</div>
+        <div class="days-away">Tomorrow</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$146M</div></div>
+        
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">74.8K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">4.0K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">1.58</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$3M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="micro"
+       data-confirmation="confirmed"
+       data-ticker="SIDU"
+       data-company="sidus space, inc."
+       data-mcap="0.12"
+       data-card-id="SIDU-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">SIDU</span>
+        <span class="company">Sidus Space, Inc.</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Fri Dec 04</div>
+        <div class="days-away">Tomorrow</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$120M</div></div>
+        
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">23.7K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">1.3K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.37</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$5M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="large"
+       data-confirmation="confirmed"
+       data-ticker="TOL"
+       data-company="toll brothers, inc."
+       data-mcap="13.816"
+       data-card-id="TOL-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">TOL</span>
+        <span class="company">Toll Brothers, Inc.</span>
+        <span class="badge badge-large">Large</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Mon Dec 07 · AMC</div>
+        <div class="days-away">4 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$13.8B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$4.88</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">20.9K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">1.3K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">2.45</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">889.3K</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="small"
+       data-confirmation="confirmed"
+       data-ticker="MOMO"
+       data-company="hello group inc. "
+       data-mcap="0.608"
+       data-card-id="MOMO-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">MOMO</span>
+        <span class="company">Hello Group Inc. </span>
+        <span class="badge badge-small">Small</span>
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Mon Dec 07 · BMO</div>
+        <div class="days-away">4 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$608M</div></div>
+        
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">35.3K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">6.3K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.16</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">667.2K</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="micro"
+       data-confirmation="estimated"
+       data-ticker="PLAY"
+       data-company="play"
+       data-mcap="0.232"
+       data-card-id="PLAY-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">PLAY</span>
+        <span class="company">PLAY</span>
+        
+        <span class="badge badge-estimated">Estimated date</span>
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Mon Dec 07</div>
+        <div class="days-away">4 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$232M</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$-1.46</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">46.3K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">2.4K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.35</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$1M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="large"
+       data-confirmation="confirmed"
+       data-ticker="SAIL"
+       data-company="sailpoint, inc."
+       data-mcap="13.65"
+       data-card-id="SAIL-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">SAIL</span>
+        <span class="company">SailPoint, Inc.</span>
+        <span class="badge badge-large">Large</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Tue Dec 08 · BMO</div>
+        <div class="days-away">5 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$13.7B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$0.08</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">28.2K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">5.0K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">3.36</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$5M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="large"
+       data-confirmation="confirmed"
+       data-ticker="SNPS"
+       data-company="synopsys, inc."
+       data-mcap="81.904"
+       data-card-id="SNPS-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">SNPS</span>
+        <span class="company">Synopsys, Inc.</span>
+        <span class="badge badge-large">Large</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Tue Dec 08 · AMC</div>
+        <div class="days-away">5 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$81.9B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$3.09</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">25.8K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">3.2K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.65</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$2M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="large"
+       data-confirmation="confirmed"
+       data-ticker="SUNB"
+       data-company="sunbelt rentals holdings, inc."
+       data-mcap="32.695"
+       data-card-id="SUNB-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">SUNB</span>
+        <span class="company">Sunbelt Rentals Holdings, Inc.</span>
+        <span class="badge badge-large">Large</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Tue Dec 08 · BMO</div>
+        <div class="days-away">5 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$32.7B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$1.16</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">7.0K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">662</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.49</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$3M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="large"
+       data-confirmation="confirmed"
+       data-ticker="GME"
+       data-company="gamestop corporation"
+       data-mcap="12.9"
+       data-card-id="GME-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">GME</span>
+        <span class="company">GameStop Corporation</span>
+        <span class="badge badge-large">Large</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Tue Dec 08</div>
+        <div class="days-away">5 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$12.9B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$0.20</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">501.7K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">30.7K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.16</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$6M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="large"
+       data-confirmation="confirmed"
+       data-ticker="BHP"
+       data-company="bhp group limited"
+       data-mcap="186.112"
+       data-card-id="BHP-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">BHP</span>
+        <span class="company">BHP Group Limited</span>
+        <span class="badge badge-large">Large</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Tue Dec 08</div>
+        <div class="days-away">5 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$186.1B</div></div>
+        
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">135.1K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">9.0K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.51</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$4M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="mid"
+       data-confirmation="confirmed"
+       data-ticker="ASO"
+       data-company="academy sports and outdoors, inc."
+       data-mcap="4.301"
+       data-card-id="ASO-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">ASO</span>
+        <span class="company">Academy Sports and Outdoors, Inc.</span>
+        <span class="badge badge-mid">Mid</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Tue Dec 08 · BMO</div>
+        <div class="days-away">5 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$4.3B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$1.22</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">13.5K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">2.4K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">1.51</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$1M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="mid"
+       data-confirmation="confirmed"
+       data-ticker="AVAV"
+       data-company="aerovironment, inc."
+       data-mcap="5.095"
+       data-card-id="AVAV-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">AVAV</span>
+        <span class="company">AeroVironment, Inc.</span>
+        <span class="badge badge-mid">Mid</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Tue Dec 08 · AMC</div>
+        <div class="days-away">5 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$5.1B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$0.46</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">21.7K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">2.4K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">1.51</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$1M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="mid"
+       data-confirmation="confirmed"
+       data-ticker="BRZE"
+       data-company="braze, inc."
+       data-mcap="5.288"
+       data-card-id="BRZE-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">BRZE</span>
+        <span class="company">Braze, Inc.</span>
+        <span class="badge badge-mid">Mid</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Tue Dec 08 · AMC</div>
+        <div class="days-away">5 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$5.3B</div></div>
+        
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">129.3K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">2.7K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.31</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$4M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="mid"
+       data-confirmation="confirmed"
+       data-ticker="CNM"
+       data-company="core &amp; main, inc."
+       data-mcap="8.13"
+       data-card-id="CNM-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">CNM</span>
+        <span class="company">Core &amp; Main, Inc.</span>
+        <span class="badge badge-mid">Mid</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Tue Dec 08 · BMO</div>
+        <div class="days-away">5 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$8.1B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$0.86</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">5.6K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">3.0K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.07</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$2M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="mid"
+       data-confirmation="confirmed"
+       data-ticker="NAVN"
+       data-company="navan, inc."
+       data-mcap="7.534"
+       data-card-id="NAVN-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">NAVN</span>
+        <span class="company">Navan, Inc.</span>
+        <span class="badge badge-mid">Mid</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Tue Dec 08 · AMC</div>
+        <div class="days-away">5 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$7.5B</div></div>
+        
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">23.8K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">1.2K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">4.40</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$2M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="mid"
+       data-confirmation="confirmed"
+       data-ticker="OLLI"
+       data-company="ollie&#39;s bargain outlet holdings, inc."
+       data-mcap="5.659"
+       data-card-id="OLLI-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">OLLI</span>
+        <span class="company">Ollie&#39;s Bargain Outlet Holdings, Inc.</span>
+        <span class="badge badge-mid">Mid</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Tue Dec 08 · BMO</div>
+        <div class="days-away">5 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$5.7B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$0.77</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">31.6K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">2.2K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.73</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$1M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="mid"
+       data-confirmation="confirmed"
+       data-ticker="UNFI"
+       data-company="united natural foods, inc."
+       data-mcap="2.906"
+       data-card-id="UNFI-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">UNFI</span>
+        <span class="company">United Natural Foods, Inc.</span>
+        <span class="badge badge-mid">Mid</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Tue Dec 08 · BMO</div>
+        <div class="days-away">5 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$2.9B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$0.67</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">14.2K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">982</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">3.20</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">500.2K</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="small"
+       data-confirmation="confirmed"
+       data-ticker="WOOF"
+       data-company="petco health and wellness company, inc."
+       data-mcap="0.707"
+       data-card-id="WOOF-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">WOOF</span>
+        <span class="company">Petco Health and Wellness Company, Inc.</span>
+        <span class="badge badge-small">Small</span>
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Tue Dec 08 · AMC</div>
+        <div class="days-away">5 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$707M</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$0.00</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">31.2K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">3.1K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">3.81</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$3M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="small"
+       data-confirmation="confirmed"
+       data-ticker="YEXT"
+       data-company="yext, inc."
+       data-mcap="0.759"
+       data-card-id="YEXT-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">YEXT</span>
+        <span class="company">Yext, Inc.</span>
+        <span class="badge badge-small">Small</span>
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Tue Dec 08 · BMO</div>
+        <div class="days-away">5 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$759M</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$0.12</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">6.4K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">542</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.27</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">607.3K</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings "
+       data-type="earnings"
+       data-cap="small"
+       data-confirmation="confirmed"
+       data-ticker="ARQQ"
+       data-company="arqit quantum inc."
+       data-mcap="0.495"
+       data-card-id="ARQQ-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">ARQQ</span>
+        <span class="company">Arqit Quantum Inc.</span>
+        <span class="badge badge-small">Small</span>
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Tue Dec 08</div>
+        <div class="days-away">5 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$495M</div></div>
+        
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">20.3K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">8.6K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.20</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">703.3K</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="micro"
+       data-confirmation="confirmed"
+       data-ticker="ZENA"
+       data-company="zenatech, inc."
+       data-mcap="0.092"
+       data-card-id="ZENA-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">ZENA</span>
+        <span class="company">ZenaTech, Inc.</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Tue Dec 08</div>
+        <div class="days-away">5 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$92M</div></div>
+        
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">48.3K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">1.9K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.70</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$2M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="micro"
+       data-confirmation="confirmed"
+       data-ticker="AVXL"
+       data-company="anavex life sciences corp."
+       data-mcap="0.09"
+       data-card-id="AVXL-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">AVXL</span>
+        <span class="company">Anavex Life Sciences Corp.</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Tue Dec 08</div>
+        <div class="days-away">5 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$90M</div></div>
+        
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">20.8K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">1.9K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.33</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$1M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings prev-reported"
+       data-type="earnings"
+       data-cap="large"
+       data-confirmation="confirmed"
+       data-ticker="AVGO"
+       data-company="broadcom inc."
+       data-mcap="1631.913"
+       data-card-id="AVGO-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">AVGO</span>
+        <span class="company">Broadcom Inc.</span>
+        <span class="badge badge-large">Large</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        <span class="badge badge-prev">Previously Reported</span>
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Wed Dec 09 · AMC</div>
+        <div class="days-away">6 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$1631.9B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$3.45</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">3.4K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">257.6K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.42</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$32M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">finnhub</span><span class="source-badge">cache</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings "
+       data-type="earnings"
+       data-cap="mid"
+       data-confirmation="confirmed"
+       data-ticker="UEC"
+       data-company="uranium energy corp."
+       data-mcap="3.234"
+       data-card-id="UEC-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">UEC</span>
+        <span class="company">Uranium Energy Corp.</span>
+        <span class="badge badge-mid">Mid</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Wed Dec 09</div>
+        <div class="days-away">6 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$3.2B</div></div>
+        
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">21.5K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">1.3K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.38</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$10M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings "
+       data-type="earnings"
+       data-cap="micro"
+       data-confirmation="confirmed"
+       data-ticker="EH"
+       data-company="ehang holdings limited"
+       data-mcap="0.197"
+       data-card-id="EH-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">EH</span>
+        <span class="company">EHang Holdings Limited</span>
+        
+        <span class="badge badge-confirmed">Confirmed</span>
+        
+        
+        
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Wed Dec 09</div>
+        <div class="days-away">6 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$197M</div></div>
+        
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">193.6K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">5.3K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.06</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">797.5K</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">nasdaq</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings "
+       data-type="earnings"
+       data-cap="large"
+       data-confirmation="estimated"
+       data-ticker="CIEN"
+       data-company="ciena corporation"
+       data-mcap="42.347"
+       data-card-id="CIEN-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">CIEN</span>
+        <span class="company">Ciena Corporation</span>
+        <span class="badge badge-large">Large</span>
+        
+        <span class="badge badge-estimated">Estimated date</span>
+        
+        
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 10 · BMO</div>
+        <div class="days-away">7 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$42.3B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$2.13</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">56.0K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">10.7K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.71</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$3M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings "
+       data-type="earnings"
+       data-cap="large"
+       data-confirmation="estimated"
+       data-ticker="COST"
+       data-company="costco wholesale corporation"
+       data-mcap="486.062"
+       data-card-id="COST-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">COST</span>
+        <span class="company">Costco Wholesale Corporation</span>
+        <span class="badge badge-large">Large</span>
+        
+        <span class="badge badge-estimated">Estimated date</span>
+        
+        
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 10</div>
+        <div class="days-away">7 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$486.1B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$5.02</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">160.8K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">27.1K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">2.21</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$3M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings "
+       data-type="earnings"
+       data-cap="mid"
+       data-confirmation="estimated"
+       data-ticker="BIRK"
+       data-company="birkenstock holding plc"
+       data-mcap="5.509"
+       data-card-id="BIRK-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">BIRK</span>
+        <span class="company">Birkenstock Holding plc</span>
+        <span class="badge badge-mid">Mid</span>
+        
+        <span class="badge badge-estimated">Estimated date</span>
+        
+        
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 10 · BMO</div>
+        <div class="days-away">7 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$5.5B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$0.48</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">28.4K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">1.6K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.50</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$1M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings "
+       data-type="earnings"
+       data-cap="mid"
+       data-confirmation="estimated"
+       data-ticker="PL"
+       data-company="planet labs pbc"
+       data-mcap="4.574"
+       data-card-id="PL-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">PL</span>
+        <span class="company">Planet Labs PBC</span>
+        <span class="badge badge-mid">Mid</span>
+        
+        <span class="badge badge-estimated">Estimated date</span>
+        
+        
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 10</div>
+        <div class="days-away">7 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$4.6B</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$-0.03</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">50.8K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">2.7K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">1.50</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$7M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings "
+       data-type="earnings"
+       data-cap="small"
+       data-confirmation="estimated"
+       data-ticker="MITK"
+       data-company="mitek systems, inc."
+       data-mcap="0.877"
+       data-card-id="MITK-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">MITK</span>
+        <span class="company">Mitek Systems, Inc.</span>
+        <span class="badge badge-small">Small</span>
+        <span class="badge badge-estimated">Estimated date</span>
+        
+        
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 10 · AMC</div>
+        <div class="days-away">7 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$877M</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$0.17</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">28.2K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">1.1K</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">0.15</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">626.6K</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card earnings "
+       data-type="earnings"
+       data-cap="micro"
+       data-confirmation="estimated"
+       data-ticker="SFIX"
+       data-company="stitch fix, inc."
+       data-mcap="0.298"
+       data-card-id="SFIX-earnings">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">SFIX</span>
+        <span class="company">Stitch Fix, Inc.</span>
+        
+        <span class="badge badge-estimated">Estimated date</span>
+        
+        
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 10</div>
+        <div class="days-away">7 days away</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-grid">
+        <div><div class="metric-label">Market Cap</div><div class="metric-value">$298M</div></div>
+        <div><div class="metric-label">EPS Estimate</div><div class="metric-value">$-0.08</div></div>
+        <div><div class="metric-label">Open Interest</div><div class="metric-value">20.8K</div></div>
+        <div><div class="metric-label">Options Vol Today</div><div class="metric-value">591</div></div>
+        <div><div class="metric-label">Put/Call Ratio</div><div class="metric-value">2.58</div></div>
+        <div><div class="metric-label">Avg Stock Vol (20d)</div><div class="metric-value">$2M</div></div>
+      </div>
+      
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">finnhub</span><span class="source-badge">yfinance</span>
+      </div>
+    </div>
+  </div>
+  
+</div>
+
+<!-- ══ SECTION B: IPOs ═══════════════════════════════════════════════ -->
+<div class="section" data-section="ipo">
+  <div class="section-title">B — Upcoming IPOs &amp; New Listings</div>
+  
+  <div class="section-empty">No upcoming IPOs found for the next 7 days.</div>
+  <div class="section-filter-empty">No IPOs match your current filters.</div>
+
+  
+</div>
+
+<!-- ══ SECTION C: 8-K ════════════════════════════════════════════════ -->
+<div class="section" data-section="8k">
+  <div class="section-title">C — SEC 8-K Material Events</div>
+  
+  
+  <div class="section-filter-empty">No 8-K filings match your current filters.</div>
+
+  
+  
+  <div class="card eightk "
+       data-type="8k"
+       data-cap="large"
+       data-confirmation=""
+       data-ticker="CRM"
+       data-company=""
+       data-mcap="143.832"
+       data-card-id="CRM-8k">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">CRM</span>
+        <span class="company"></span>
+        
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Wed Dec 02</div>
+        <div class="days-away">Filed 1d ago</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="summary-text">What Salesforce (CRM) Said on Its Q3 Earnings Call. Salesforce (NYSE:CRM) reported fiscal third-quarter revenue of $11.6 billion, up 13% from a year earlier, and raised its</div>
+      <div class="sources-row"><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;company=&amp;type=8-K&amp;dateb=&amp;owner=include&amp;count=10" target="_blank" rel="noopener" style="font-size:12px;">View on EDGAR →</a></div>
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">edgar</span><span class="source-badge">yfinance</span><span class="source-badge">newsdata</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card eightk prev-reported"
+       data-type="8k"
+       data-cap="large"
+       data-confirmation=""
+       data-ticker="SMMT"
+       data-company=""
+       data-mcap="16.323"
+       data-card-id="SMMT-8k">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">SMMT</span>
+        <span class="company"></span>
+        
+        <span class="badge badge-prev">Previously Reported</span>
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Tue Dec 01</div>
+        <div class="days-away">Filed 2d ago</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="summary-text">Promising Pharmaceutical Stocks To Watch Today – December 2nd. Eli Lilly and Company, Regeneron Pharmaceuticals, Insmed, Johnson &amp; Johnson, and Summit Therapeutics are the five Pharma</div>
+      <div class="sources-row"><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;company=&amp;type=8-K&amp;dateb=&amp;owner=include&amp;count=10" target="_blank" rel="noopener" style="font-size:12px;">View on EDGAR →</a></div>
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">edgar</span><span class="source-badge">yfinance</span><span class="source-badge">newsdata</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card eightk prev-reported"
+       data-type="8k"
+       data-cap="large"
+       data-confirmation=""
+       data-ticker="SHOP"
+       data-company=""
+       data-mcap="181.245"
+       data-card-id="SHOP-8k">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">SHOP</span>
+        <span class="company"></span>
+        
+        <span class="badge badge-prev">Previously Reported</span>
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Tue Dec 01</div>
+        <div class="days-away">Filed 2d ago</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="summary-text">Five Below (FIVE) Q3 2026 Earnings Call Transcript. Transaction growth and margin expansion drove the quarter, with the holiday season now in focus.</div>
+      <div class="sources-row"><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;company=&amp;type=8-K&amp;dateb=&amp;owner=include&amp;count=10" target="_blank" rel="noopener" style="font-size:12px;">View on EDGAR →</a></div>
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">edgar</span><span class="source-badge">cache</span><span class="source-badge">newsdata</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card eightk "
+       data-type="8k"
+       data-cap="large"
+       data-confirmation=""
+       data-ticker="AXP"
+       data-company=""
+       data-mcap="210.245"
+       data-card-id="AXP-8k">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">AXP</span>
+        <span class="company"></span>
+        
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03</div>
+        <div class="days-away">Filed today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="summary-text">AXP Energy Seeks ASX Quotation for Shortfall Securities Issued on 2 December 2026 - Kalkine Media.</div>
+      <div class="sources-row"><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;company=&amp;type=8-K&amp;dateb=&amp;owner=include&amp;count=10" target="_blank" rel="noopener" style="font-size:12px;">View on EDGAR →</a></div>
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">edgar</span><span class="source-badge">yfinance</span><span class="source-badge">newsdata</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card eightk "
+       data-type="8k"
+       data-cap="large"
+       data-confirmation=""
+       data-ticker="HAL"
+       data-company=""
+       data-mcap="26.336"
+       data-card-id="HAL-8k">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">HAL</span>
+        <span class="company"></span>
+        
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Wed Dec 02</div>
+        <div class="days-away">Filed 1d ago</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="summary-text">Odisha Government reclaims Mahaprabhu Jagannath’s ownership rights to 81 Acres of Land Worth Rs 1,060 Crore. BHUBANESWAR: The Odisha government has restored ownership rights over more than 81 acres of land in Puri district, estim</div>
+      <div class="sources-row"><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;company=&amp;type=8-K&amp;dateb=&amp;owner=include&amp;count=10" target="_blank" rel="noopener" style="font-size:12px;">View on EDGAR →</a></div>
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">edgar</span><span class="source-badge">yfinance</span><span class="source-badge">newsdata</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card eightk "
+       data-type="8k"
+       data-cap="mid"
+       data-confirmation=""
+       data-ticker="VSXY"
+       data-company=""
+       data-mcap="7.302"
+       data-card-id="VSXY-8k">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">VSXY</span>
+        <span class="company"></span>
+        
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03</div>
+        <div class="days-away">Filed today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="summary-text">Veeva, Kroger, DocuSign, Ulta, and more set to report earnings Thursday. Veeva, Kroger, DocuSign, Ulta, and more set to report earnings Thursday</div>
+      <div class="sources-row"><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;company=&amp;type=8-K&amp;dateb=&amp;owner=include&amp;count=10" target="_blank" rel="noopener" style="font-size:12px;">View on EDGAR →</a></div>
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">edgar</span><span class="source-badge">cache</span><span class="source-badge">newsdata</span>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="card eightk "
+       data-type="8k"
+       data-cap="small"
+       data-confirmation=""
+       data-ticker="CAL"
+       data-company=""
+       data-mcap="0.419"
+       data-card-id="CAL-8k">
+    <div class="card-top">
+      <div class="ticker-block">
+        <span class="ticker">CAL</span>
+        <span class="company"></span>
+        
+        
+      </div>
+      <div class="event-meta">
+        <div class="event-date">Thu Dec 03</div>
+        <div class="days-away">Filed today</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="summary-text">Caleres Q3 Sales Up 0.3% to $792.2M; Adj. EPS Jumps 58%. Caleres, Inc. reported its third quarter 2026 financial results, with net sales increasing slightly by 0.3% to $792.2 mi</div>
+      <div class="sources-row"><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;company=&amp;type=8-K&amp;dateb=&amp;owner=include&amp;count=10" target="_blank" rel="noopener" style="font-size:12px;">View on EDGAR →</a></div>
+      <div class="sources-row">
+        <span style="font-size:10px;color:var(--muted)">Sources:</span>
+        <span class="source-badge">edgar</span><span class="source-badge">cache</span><span class="source-badge">newsdata</span>
+      </div>
+    </div>
+  </div>
+  
+</div>
+
+<!-- ══ SECTION D: NEWS ══════════════════════════════════════════════ -->
+<div class="section" data-section="news">
+  <div class="section-title">D — News Catalysts</div>
+  
+  <div class="section-empty">No keyword-matched news catalysts found.</div>
+  <div class="section-filter-empty">No news catalysts match your current filters.</div>
+
+  
+</div>
+
+<!-- ══ BIN PANEL ════════════════════════════════════════════════════ -->
+<div id="bin-panel">
+  <div class="section">
+    <div class="section-title bin-section-title">
+      <span>🗑 Bin — Dismissed Today</span>
+      <button id="clear-bin-btn">Clear All</button>
+    </div>
+    <div id="bin-empty-msg">Nothing in the bin yet.</div>
+    <div id="bin-cards"></div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════════════ -->
+<div class="footer">
+  <h3>Diagnostics</h3>
+  <div class="footer-grid">
+    <div class="footer-item">
+      <strong>Source Activity</strong>
+      
+        <div>nasdaq: 48 events</div><div>finnhub: 45 events</div><div>yfinance: 60 events</div><div>cache: 4 events</div><div>edgar: 7 events</div><div>newsdata: 7 events</div>
+      
+    </div>
+    <div class="footer-item">
+      <strong>Data Unavailable</strong>
+      
+        <div class="unavailable-list">Options data missing for: NCL, REBN, BF.A, AFJK, PYYX, KITL, BGI, DVTC, ESOA, F-PD, SCLX, PEVM, MPU, PTIV, LIVE, KMTS, RENT, STRRP, CETY, GWH, SEGG, HLSQ, CSPI, BCV, MCDIF, SHPH, AXR, UNKNOWN, ASGI, OCCI, PPYA, EOCN, DYNC, BUKS, BRLS, MCCK, LOT, NORD, BF.B, ALP, RHCO, PRKA, DOYU, LBSR, BWTL, PNBI, COE, DDC, CUPR, ECF, HNNA, NWCL, HQL, MTR, WLYB, ALOT, JANL, LEE, ANEB, FGPR, HPP-PC, WYTC, CURR, ODC, VNCE, FOTB, SRAX, EDVA, NTRB, GDC, BRTX, ATGN, TMSWW, DTSS, ANTA, CFTN, KEQU, RBOT, GDEV, MSSA, AAME, VGES, MIND, PRT, MAYS, LITB, IPST, ICG, TPCS, SKIL, FRGT, HQH, OCLN, ALAR, HOV, CLEV, STME, VATE, NWSLL, UCFI, JILL, PAVS, VERF, AACG, CPZ, NMEX, ALZN, WTER, VLGEA, GWLL, SJ, SVVC, DSC, EDSA</div>
+      
+    </div>
+  </div>
+  <div style="margin-top:12px;font-size:11px;color:var(--muted);">
+    Generated 2026-12-03 · Free data sources only ·
+    <a href="archive.html">Past digests</a> ·
+    Events are factual only — no price predictions or trade recommendations.
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<!-- ══ JAVASCRIPT ════════════════════════════════════════════════════ -->
+<script>
+(function () {
+'use strict';
+
+/* ════════════════════════════════════════════════════════════════════
+   FILTER SYSTEM
+   ════════════════════════════════════════════════════════════════════ */
+
+var allCards    = Array.from(document.querySelectorAll('.card'));
+var countEl     = document.getElementById('filter-count');
+var activeType  = 'all';
+var activeCap   = 'all';
+var showConf    = true;
+var showEst     = true;
+var minMcap     = null;
+var maxMcap     = null;
+var searchQ     = '';
+
+function applyFilters() {
+  var visible = 0;
+
+  allCards.forEach(function (card) {
+    // Binned cards are never in the main sections — skip
+    if (card.closest('#bin-cards')) return;
+
+    var type    = card.dataset.type;
+    var cap     = card.dataset.cap;
+    var conf    = card.dataset.confirmation;
+    var ticker  = card.dataset.ticker || '';
+    var company = card.dataset.company || '';
+    var mcapRaw = card.dataset.mcap;
+    var mcap    = mcapRaw !== '' ? parseFloat(mcapRaw) : null;
+    var show    = true;
+
+    if (activeType !== 'all' && type !== activeType) show = false;
+    if (show && activeCap !== 'all' && cap !== activeCap) show = false;
+    if (show && conf) {
+      if (conf === 'confirmed' && !showConf) show = false;
+      if (conf === 'estimated' && !showEst)  show = false;
+    }
+    if (show && mcap !== null) {
+      if (minMcap !== null && mcap < minMcap) show = false;
+      if (maxMcap !== null && mcap > maxMcap) show = false;
+    }
+    if (show && searchQ) {
+      var hit = ticker.toLowerCase().indexOf(searchQ) !== -1 ||
+                company.indexOf(searchQ) !== -1;
+      if (!hit) show = false;
+    }
+
+    card.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+
+  // Per-section empty/hidden states
+  document.querySelectorAll('.section[data-section]').forEach(function (sec) {
+    var secType    = sec.dataset.section;
+    var cards      = Array.from(sec.querySelectorAll('.card'));
+    var visInSec   = cards.filter(function (c) { return c.style.display !== 'none'; }).length;
+    var filterMsg  = sec.querySelector('.section-filter-empty');
+    var typeHidden = activeType !== 'all' && secType !== activeType;
+    sec.style.display = typeHidden ? 'none' : '';
+    if (!typeHidden && filterMsg) {
+      /* show only when cards exist but all are filtered out (not when all were binned) */
+      filterMsg.style.display = (cards.length > 0 && visInSec === 0) ? 'block' : 'none';
+    }
+  });
+
+  if (countEl) countEl.textContent = visible + ' result' + (visible !== 1 ? 's' : '');
+}
+
+document.querySelectorAll('[data-type]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('[data-type]').forEach(function (b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    activeType = btn.dataset.type;
+    applyFilters();
+  });
+});
+document.querySelectorAll('[data-cap]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    document.querySelectorAll('[data-cap]').forEach(function (b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    activeCap = btn.dataset.cap;
+    applyFilters();
+  });
+});
+document.getElementById('cb-confirmed').addEventListener('change', function (e) { showConf = e.target.checked; applyFilters(); });
+document.getElementById('cb-estimated').addEventListener('change', function (e) { showEst  = e.target.checked; applyFilters(); });
+(function () {
+  function readMcap() {
+    var mn = parseFloat(document.getElementById('mcap-min').value);
+    var mx = parseFloat(document.getElementById('mcap-max').value);
+    minMcap = isNaN(mn) ? null : mn;
+    maxMcap = isNaN(mx) ? null : mx;
+    applyFilters();
+  }
+  document.getElementById('mcap-min').addEventListener('input', readMcap);
+  document.getElementById('mcap-max').addEventListener('input', readMcap);
+})();
+document.getElementById('search-input').addEventListener('input', function (e) {
+  searchQ = e.target.value.trim().toLowerCase();
+  applyFilters();
+});
+
+/* ════════════════════════════════════════════════════════════════════
+   BIN SYSTEM — Swipe-to-Bin daily triage
+   ════════════════════════════════════════════════════════════════════ */
+
+var TODAY_KEY      = 'bin-' + new Date().toISOString().slice(0, 10);
+var binCards       = document.getElementById('bin-cards');
+var binEmptyMsg    = document.getElementById('bin-empty-msg');
+var clearBinBtn    = document.getElementById('clear-bin-btn');
+var binCountBadge  = document.getElementById('bin-count-badge');
+var binCountNum    = document.getElementById('bin-count-num');
+
+/* ── Storage ── */
+function purgeStale() {
+  try {
+    Object.keys(localStorage).forEach(function (k) {
+      if (k.slice(0, 4) === 'bin-' && k !== TODAY_KEY) localStorage.removeItem(k);
+    });
+  } catch (e) {}
+}
+function readBin() {
+  try { return JSON.parse(localStorage.getItem(TODAY_KEY) || '[]'); } catch (e) { return []; }
+}
+function saveBin(list) {
+  try { localStorage.setItem(TODAY_KEY, JSON.stringify(list)); } catch (e) {}
+}
+function addToStorage(id)      { var l = readBin(); if (l.indexOf(id) === -1) { l.push(id); saveBin(l); } }
+function removeFromStorage(id) { saveBin(readBin().filter(function (x) { return x !== id; })); }
+
+/* ── UI sync ── */
+function syncBin() {
+  var n = binCards.querySelectorAll('.card').length;
+  binEmptyMsg.style.display  = n === 0 ? 'block' : 'none';
+  binCountBadge.style.display = n > 0  ? ''      : 'none';
+  if (binCountNum) binCountNum.textContent = n;
+}
+
+/* ── Animate a card flying left (into bin) ── */
+function flyOut(card, cb) {
+  var done = false;
+  function finish() {
+    if (done) return;
+    done = true;
+    card.style.transition = '';
+    card.style.transform  = '';
+    card.style.opacity    = '';
+    cb();
+  }
+  card.style.transition = 'transform .2s ease, opacity .2s ease';
+  card.style.transform  = 'translateX(-110%)';
+  card.style.opacity    = '0';
+  card.addEventListener('transitionend', finish, { once: true });
+  setTimeout(finish, 300);   /* fallback if transitionend never fires */
+}
+
+/* ── Animate a card sliding in from right (restore) ── */
+function flyIn(card) {
+  card.style.transition = 'none';
+  card.style.transform  = 'translateX(60px)';
+  card.style.opacity    = '0';
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      card.style.transition = 'transform .28s ease, opacity .28s ease';
+      card.style.transform  = '';
+      card.style.opacity    = '';
+    });
+  });
+}
+
+/* ── Add a Restore button to a card ── */
+function addRestoreBtn(card) {
+  if (card.querySelector('.restore-btn')) return;
+  var btn = document.createElement('button');
+  btn.className   = 'restore-btn';
+  btn.textContent = '↩ Restore';
+  btn.addEventListener('click', function () { unBinCard(card); });
+  var body = card.querySelector('.card-body');
+  if (body) body.appendChild(btn); else card.appendChild(btn);
+}
+
+/* ── Move card TO bin ── */
+function binCard(card) {
+  var id = card.dataset.cardId;
+  if (!id) return;
+
+  // Record home section before we move it
+  var homeSection = card.closest('.section[data-section]');
+  if (homeSection) card.dataset.homeSection = homeSection.dataset.section;
+
+  flyOut(card, function () {
+    addRestoreBtn(card);
+    binCards.appendChild(card);
+    card.style.display = '';
+    addToStorage(id);
+    syncBin();
+    applyFilters();
+  });
+}
+
+/* ── Move card FROM bin back to its section ── */
+function unBinCard(card) {
+  var id = card.dataset.cardId;
+  var homeSection = card.dataset.homeSection;
+
+  // Remove restore button
+  var btn = card.querySelector('.restore-btn');
+  if (btn) btn.remove();
+
+  // Find destination section
+  var dest = homeSection
+    ? document.querySelector('.section[data-section="' + homeSection + '"]')
+    : null;
+
+  if (dest) {
+    dest.appendChild(card);
+  } else {
+    document.getElementById('bin-panel').parentNode.insertBefore(card, document.getElementById('bin-panel'));
+  }
+
+  flyIn(card);
+  removeFromStorage(id);
+  syncBin();
+  applyFilters();
+}
+
+/* ── Wire dismiss X button onto every card ── */
+allCards.forEach(function (card) {
+  var xBtn = document.createElement('button');
+  xBtn.className = 'dismiss-btn';
+  xBtn.setAttribute('aria-label', 'Dismiss');
+  xBtn.textContent = '✕';
+  xBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    binCard(card);
+  });
+  card.appendChild(xBtn);
+
+  /* ── Touch swipe-left ── */
+  var startX = 0, startY = 0, swiping = false;
+
+  card.addEventListener('touchstart', function (e) {
+    startX   = e.touches[0].clientX;
+    startY   = e.touches[0].clientY;
+    swiping  = false;
+    card.style.transition = 'none';
+  }, { passive: true });
+
+  card.addEventListener('touchmove', function (e) {
+    var dx = e.touches[0].clientX - startX;
+    var dy = e.touches[0].clientY - startY;
+    if (!swiping && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.2) swiping = true;
+    if (swiping && dx < 0) {
+      card.style.transform = 'translateX(' + dx + 'px)';
+      card.style.opacity   = String(Math.max(0, 1 + dx / 160));
+    }
+  }, { passive: true });
+
+  card.addEventListener('touchend', function (e) {
+    var dx = e.changedTouches[0].clientX - startX;
+    card.style.transition = '';
+    if (swiping && dx < -75) {
+      binCard(card);
+    } else {
+      card.style.transform = '';
+      card.style.opacity   = '';
+    }
+    swiping = false;
+  });
+});
+
+/* ── Clear All ── */
+clearBinBtn.addEventListener('click', function () {
+  Array.from(binCards.querySelectorAll('.card')).forEach(function (card) {
+    var btn = card.querySelector('.restore-btn');
+    if (btn) btn.remove();
+    var dest = card.dataset.homeSection
+      ? document.querySelector('.section[data-section="' + card.dataset.homeSection + '"]')
+      : null;
+    if (dest) dest.appendChild(card);
+  });
+  saveBin([]);
+  syncBin();
+  applyFilters();
+});
+
+/* ── Apply stored bin state on page load ── */
+purgeStale();
+readBin().forEach(function (id) {
+  var card = document.querySelector('.card[data-card-id="' + id + '"]');
+  if (!card) return;
+  var homeSection = card.closest('.section[data-section]');
+  if (homeSection) card.dataset.homeSection = homeSection.dataset.section;
+  addRestoreBtn(card);
+  binCards.appendChild(card);
+});
+syncBin();
+applyFilters();
+
+})();
+</script>
+</body>
+</html>
