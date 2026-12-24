@@ -1,0 +1,250 @@
+2026-12-24 19:26:33,355 INFO run_daily: === Market Event Radar starting — 2026-12-24 ===
+2026-12-24 19:26:33,357 INFO run_daily: Step 1: fetching earnings calendar
+2026-12-24 19:30:34,126 WARNING src.event_fetcher: Nasdaq earnings failed: 2026-12-24: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=15); 2026-12-25: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=15); 2026-12-28: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=15); 2026-12-29: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=15); 2026-12-30: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=15)
+2026-12-24 19:30:35,777 INFO src.event_fetcher: finnhub earnings: 46 entries
+2026-12-24 19:30:35,778 INFO src.event_fetcher: merged earnings universe: 44 unique tickers
+2026-12-24 19:30:35,778 INFO run_daily: Step 2: fetching 8-K filings
+2026-12-24 19:30:37,075 INFO src.event_fetcher: edgar 8-K filings: 100
+2026-12-24 19:30:37,333 INFO run_daily: Step 3: building universe
+2026-12-24 19:30:37,334 INFO src.universe: universe: 35 tickers (10 watchlist, 25 discovered)
+2026-12-24 19:30:37,334 INFO run_daily: Universe: 35 tickers
+2026-12-24 19:30:37,334 INFO run_daily: Step 4: yfinance cross-check for 35 tickers
+2026-12-24 19:30:45,410 ERROR yfinance: HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: MODV"}}}
+2026-12-24 19:30:49,498 ERROR yfinance: HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: WDSP"}}}
+2026-12-24 19:30:51,100 INFO run_daily: Step 5: building earnings events
+2026-12-24 19:30:51,100 INFO src.source_merger: earnings events built: 44
+2026-12-24 19:30:51,100 INFO run_daily: Step 5b: building 8-K events
+2026-12-24 19:30:51,102 INFO run_daily: Step 6: options filter (144 candidates)
+2026-12-24 19:30:55,730 WARNING src.options_filter: BRW: options data unavailable from all sources
+2026-12-24 19:31:00,092 WARNING src.options_filter: OWPC: options data unavailable from all sources
+2026-12-24 19:31:04,524 WARNING src.options_filter: SABA: options data unavailable from all sources
+2026-12-24 19:31:08,264 WARNING src.options_filter: DVLT: options data unavailable from all sources
+2026-12-24 19:31:12,015 WARNING src.options_filter: NIPG: options data unavailable from all sources
+2026-12-24 19:31:15,810 WARNING src.options_filter: SJ: options data unavailable from all sources
+2026-12-24 19:31:19,554 WARNING src.options_filter: YMT: options data unavailable from all sources
+2026-12-24 19:31:23,922 WARNING src.options_filter: AIXI: options data unavailable from all sources
+2026-12-24 19:31:28,283 WARNING src.options_filter: CHNR: options data unavailable from all sources
+2026-12-24 19:31:36,970 WARNING src.options_filter: TAYD: options data unavailable from all sources
+2026-12-24 19:31:43,231 WARNING src.options_filter: WFF: options data unavailable from all sources
+2026-12-24 19:31:46,977 WARNING src.options_filter: AGSS: options data unavailable from all sources
+2026-12-24 19:31:50,720 WARNING src.options_filter: AVK: options data unavailable from all sources
+2026-12-24 19:31:54,464 WARNING src.options_filter: CCD: options data unavailable from all sources
+2026-12-24 19:31:58,211 WARNING src.options_filter: CHW: options data unavailable from all sources
+2026-12-24 19:32:01,954 WARNING src.options_filter: CLRI: options data unavailable from all sources
+2026-12-24 19:32:05,700 WARNING src.options_filter: CLWT: options data unavailable from all sources
+2026-12-24 19:32:09,445 WARNING src.options_filter: CMPD: options data unavailable from all sources
+2026-12-24 19:32:13,206 WARNING src.options_filter: CVM: options data unavailable from all sources
+2026-12-24 19:32:16,949 WARNING src.options_filter: DJCO: options data unavailable from all sources
+2026-12-24 19:32:20,690 WARNING src.options_filter: ETG: options data unavailable from all sources
+2026-12-24 19:32:24,434 WARNING src.options_filter: ETO: options data unavailable from all sources
+2026-12-24 19:32:28,179 WARNING src.options_filter: EVT: options data unavailable from all sources
+2026-12-24 19:32:31,922 WARNING src.options_filter: EZGO: options data unavailable from all sources
+2026-12-24 19:32:35,665 WARNING src.options_filter: FUST: options data unavailable from all sources
+2026-12-24 19:32:39,413 WARNING src.options_filter: GTLL: options data unavailable from all sources
+2026-12-24 19:32:43,163 WARNING src.options_filter: HFUS: options data unavailable from all sources
+2026-12-24 19:32:46,908 WARNING src.options_filter: HIX: options data unavailable from all sources
+2026-12-24 19:32:50,653 WARNING src.options_filter: MFM: options data unavailable from all sources
+2026-12-24 19:32:54,395 WARNING src.options_filter: MFON: options data unavailable from all sources
+2026-12-24 19:32:58,142 WARNING src.options_filter: MIN: options data unavailable from all sources
+2026-12-24 19:33:01,889 WARNING src.options_filter: MKDW: options data unavailable from all sources
+2026-12-24 19:33:05,633 WARNING src.options_filter: MMT: options data unavailable from all sources
+2026-12-24 19:33:05,999 ERROR yfinance: $MODV: No data found, symbol may be delisted
+2026-12-24 19:33:10,393 WARNING src.options_filter: MODV: options data unavailable from all sources
+2026-12-24 19:33:14,141 WARNING src.options_filter: NROM: options data unavailable from all sources
+2026-12-24 19:33:17,891 WARNING src.options_filter: NWGL: options data unavailable from all sources
+2026-12-24 19:33:21,647 WARNING src.options_filter: PMM: options data unavailable from all sources
+2026-12-24 19:33:25,394 WARNING src.options_filter: PMO: options data unavailable from all sources
+2026-12-24 19:33:29,144 WARNING src.options_filter: RGBP: options data unavailable from all sources
+2026-12-24 19:33:29,504 ERROR yfinance: $WDSP: No data found, symbol may be delisted
+2026-12-24 19:33:33,748 WARNING src.options_filter: WDSP: options data unavailable from all sources
+2026-12-24 19:33:37,499 WARNING src.options_filter: AFB: options data unavailable from all sources
+2026-12-24 19:33:37,828 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:33:42,079 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:33:42,286 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:33:46,537 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:33:49,295 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:33:53,542 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:33:53,791 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:33:58,039 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:33:58,239 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:34:02,486 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:34:02,718 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:34:06,970 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:34:07,124 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:34:11,423 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:34:11,580 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:34:15,829 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:34:15,985 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:34:20,230 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:34:20,433 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:34:24,681 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:34:24,838 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:34:29,082 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:34:29,235 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:34:33,482 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:34:33,678 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:34:37,926 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:34:38,129 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:34:42,381 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:34:42,532 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:34:46,778 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:34:46,933 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:34:51,180 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:34:51,357 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:34:55,603 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:34:55,752 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:34:59,998 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:35:00,151 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:35:04,406 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:35:04,610 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:35:08,858 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:35:09,029 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:35:13,328 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:35:13,582 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:35:17,833 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:35:18,054 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:35:22,303 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:35:22,454 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:35:26,701 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:35:26,869 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:35:31,114 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:35:31,266 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:35:35,669 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:35:35,822 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:35:40,068 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:35:40,223 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:35:44,469 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:35:44,620 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:35:48,867 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:35:49,029 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:35:53,279 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:35:53,441 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:35:57,748 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:35:57,900 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:36:02,145 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:36:02,297 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:36:06,575 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:36:06,726 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:36:10,974 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:36:11,167 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:36:15,414 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:36:15,560 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:36:19,813 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:36:19,972 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:36:24,325 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:36:24,484 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:36:28,735 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:36:28,959 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:36:33,206 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:36:33,357 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:36:37,618 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:36:37,779 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:36:42,034 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:36:42,185 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:36:46,433 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:36:50,183 WARNING src.options_filter: LEE: options data unavailable from all sources
+2026-12-24 19:36:50,340 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:36:54,589 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:36:54,737 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:36:58,982 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:36:59,182 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:37:03,428 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:37:03,577 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:37:07,822 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:37:08,024 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:37:12,269 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:37:12,418 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:37:16,663 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:37:16,876 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:37:21,124 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:37:21,280 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:37:25,524 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:37:25,673 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:37:29,921 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:37:30,074 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:37:34,320 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:37:34,472 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:37:38,719 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:37:38,878 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:37:43,123 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:37:43,270 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:37:47,568 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:37:47,718 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:37:51,971 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:37:52,172 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:37:56,423 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:37:56,592 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:38:00,840 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:38:00,994 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:38:05,409 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:38:05,562 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:38:09,808 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:38:09,970 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:38:14,218 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:38:14,374 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:38:18,620 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:38:18,831 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:38:23,078 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:38:23,243 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:38:27,538 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:38:27,690 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:38:31,940 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:38:32,160 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:38:36,409 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:38:36,659 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:38:40,914 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:38:41,061 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:38:45,307 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:38:45,516 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:38:49,763 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:38:49,918 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:38:54,165 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:38:54,330 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:38:58,586 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:39:01,502 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:39:05,804 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:39:05,954 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:39:10,201 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:39:10,366 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:39:14,611 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:39:17,398 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:39:21,652 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:39:21,907 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:39:26,215 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:39:26,365 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:39:30,609 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:39:30,769 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:39:35,013 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:39:35,167 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:39:39,415 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:39:39,696 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:39:43,946 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:39:44,158 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:39:48,453 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:39:51,668 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:39:55,912 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:39:56,115 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:40:00,366 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:40:00,569 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:40:04,818 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:40:05,052 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:40:09,299 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:40:09,459 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:40:13,705 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:40:13,862 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:40:18,118 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:40:18,331 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:40:22,576 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:40:22,733 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:40:27,029 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:40:27,180 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:40:31,431 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:40:31,580 ERROR yfinance: $UNKNOWN: No data found, symbol may be delisted
+2026-12-24 19:40:35,832 WARNING src.options_filter: UNKNOWN: options data unavailable from all sources
+2026-12-24 19:40:35,832 INFO run_daily: Passed options gate: 5 events
+2026-12-24 19:40:35,832 INFO run_daily: Step 7: enriching 5 events
+2026-12-24 19:40:42,906 INFO run_daily: Step 8: dedup
+2026-12-24 19:40:42,907 INFO run_daily: Step 9: ranking
+2026-12-24 19:40:42,907 INFO run_daily: Step 10: writing digest
+2026-12-24 19:40:42,941 INFO src.digest_writer: digest written: output/market_radar_2026-12-24.html
+2026-12-24 19:40:42,942 INFO run_daily: === Done: output/market_radar_2026-12-24.html ===
